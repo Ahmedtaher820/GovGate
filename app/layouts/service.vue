@@ -1,5 +1,4 @@
   <script setup lang="ts">
-  import CourseHeader from "~/components/my-subscriptions/course/CourseHeader.vue";
   /***************************************
    **** Section Props Declaration  ******
   **************************************/
