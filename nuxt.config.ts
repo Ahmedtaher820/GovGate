@@ -1,0 +1,82 @@
+export default defineNuxtConfig({
+  // 1. Global App & Head Configuration (SEO & Logos)
+  app: {
+    head: {
+      titleTemplate: "%s - GovGate",
+      meta: [
+        { charset: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        {
+          name: "description",
+          content:
+            "Book your next destination with GovGate. Find the best travel deals, accommodation, and curated trips.",
+        },
+        // Open Graph / Facebook SEO
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: "GovGate" },
+        { property: "og:title", content: "GovGate - Travel & Accommodation" },
+        {
+          property: "og:description",
+          content:
+            "Book your next destination with GovGate. Find the best travel deals, accommodation, and curated trips.",
+        },
+        { property: "og:image", content: "/auth-logo.png" },
+
+        // Twitter SEO Card
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: "GovGate" },
+        {
+          name: "twitter:description",
+          content: "Book your next destination with GovGate.",
+        },
+        { name: "twitter:image", content: "/auth-logo.png" },
+      ],
+      link: [
+        // App Logo / Favicons
+        { rel: "icon", type: "image/png", href: "/logo.svg" },
+        { rel: "apple-touch-icon", href: "/logo.svg" },
+      ],
+    },
+  },
+
+  modules: [
+    "@nuxt/image",
+    "@nuxt/icon",
+    "@nuxtjs/google-fonts",
+    "@nuxtjs/i18n",
+    "@nuxtjs/tailwindcss",
+  ],
+
+  css: ["~/assets/css/main.css"],
+
+  i18n: {
+    locales: [
+      {
+        code: "en",
+        language: "en-US",
+        file: "en.json",
+      },
+      {
+        code: "ar",
+        language: "ar-EG",
+        file: "ar.json",
+        dir: "rtl",
+      },
+    ],
+    defaultLocale: "en",
+  },
+
+  // 2. Runtime Configuration for Public Logo & Site Info
+  runtimeConfig: {
+    public: {
+      apiBase: "https://api.example.com",
+      siteName: "GovGate",
+      siteLogo: "/auth-logo.png",
+    },
+  },
+
+  shadcn: {
+    prefix: "",
+    componentDir: "@/components/ui",
+  },
+});

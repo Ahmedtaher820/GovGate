@@ -1,0 +1,9 @@
+{
+  "global": {
+    "servicesBtn": "Govgate Services"
+  },
+  "services": {
+    "header": "Explore Our Services",
+    "description": "Every tool you need to scale your Saudi recruitment office."
+  }
+}
