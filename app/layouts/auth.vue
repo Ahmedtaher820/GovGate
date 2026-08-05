@@ -1,11 +1,5 @@
 <script setup lang="ts">
 /***************************************
- **** Section Imports Icons ************
- **************************************/
-//#region Imports Icons
-//#endregion
-
-/***************************************
  **** Section Imports Components *******
  **************************************/
 //#region Imports Components
@@ -16,26 +10,13 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
-
 //#endregion
 
 /***************************************
- **** Section General Imports  *********
+ **** Section General Imports **********
  **************************************/
 //#region General Imports
 import { ref, watch } from "vue";
-//#endregion
-
-/***************************************
- **** Section Props Declaration  ******
- **************************************/
-//#region Props
-//#endregion
-
-/***************************************
- **** Section Emits Declaration ********
- **************************************/
-//#region Emits
 //#endregion
 
 /***************************************
@@ -51,18 +32,6 @@ const carouselItems = [
   { id: 2, logo: "/auth-logo-2.svg", title: "Discover Destinations" },
   { id: 3, logo: "/auth-logo-2.svg", title: "Plan Your Trips" },
 ];
-//#endregion
-
-/***************************************
- **** Section Meta Declaration  ******
- **************************************/
-//#region Meta
-//#endregion
-
-/***************************************
- **** Section Computed Variables  ******
- **************************************/
-//#region Computed
 //#endregion
 
 /***************************************
@@ -82,12 +51,6 @@ watch(carouselApi, (api) => {
 //#endregion
 
 /***************************************
- **** Section Lifecycle Hooks  *********
- **************************************/
-//#region Lifecycle Hooks
-//#endregion
-
-/***************************************
  **** Section Functions Declaration ****
  **************************************/
 //#region Functions
@@ -98,15 +61,12 @@ function scrollTo(index: number) {
 </script>
 
 <template>
-  <div
-    class="min-h-screen px-4 lg:px-28 w-full flex items-center justify-center"
-  >
-    <div
-      class="w-full rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 gap-6"
-    >
-      <div
-        class="hidden lg:flex relative rounded-2xl flex-col items-center justify-between max-h-[700px]"
-      >
+  <div class="min-h-screen px-4 lg:px-28 w-full flex items-center justify-center">
+    <!-- Added items-center here to align left & right components vertically -->
+    <div class="w-full rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+      
+      <!-- Left Side Carousel -->
+      <div class="hidden lg:flex relative rounded-2xl flex-col items-center justify-between max-h-[700px] my-auto">
         <Carousel
           @set-api="(val) => (carouselApi = val)"
           class="w-full max-h-[700px] z-10"
@@ -148,10 +108,11 @@ function scrollTo(index: number) {
         </div>
       </div>
 
-      <!-- Right Form Content Slot -->
-      <div class="flex flex-col justify-center py-6">
+      <!-- Right Side Form Content Slot -->
+      <div class="flex flex-col justify-center  p-6 lg:py-6  h-full">
         <slot />
       </div>
+
     </div>
   </div>
 </template>

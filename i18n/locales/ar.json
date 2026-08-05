@@ -1,5 +1,52 @@
 {
   "global": {
     "servicesBtn": "الخدمات"
+  },
+  "auth": {
+    "login": {
+      "title": "تسجيل الدخول",
+      "subtitle": "سجل الدخول للوصول إلى حسابك",
+      "email": "البريد الإلكتروني",
+      "email_placeholder": "أدخل البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "password_placeholder": "••••••••••••••••",
+      "submit": "تسجيل الدخول",
+      "submitting": "جاري تسجيل الدخول...",
+      "dont_have_account": "ليس لديك حساب؟",
+      "signup": "إنشاء حساب",
+      "or_login_with": "أو تسجيل الدخول بواسطة"
+    },
+    "signup": {
+      "title": "أنشئ حسابك معنا أدناه",
+      "already_have_account": "لديك حساب بالفعل؟",
+      "login": "تسجيل الدخول",
+      "full_name": "الاسم بالكامل",
+      "full_name_placeholder": "أدخل اسمك بالكامل",
+      "email": "البريد الإلكتروني",
+      "email_placeholder": "أدخل البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "phone_placeholder": "أدخل رقم الهاتف",
+      "whatsapp": "رقم الواتساب",
+      "whatsapp_placeholder": "أدخل رقم الواتساب",
+      "password": "كلمة المرور",
+      "password_placeholder": "أنشئ كلمة المرور",
+      "confirm_password": "تأكيد كلمة المرور",
+      "confirm_password_placeholder": "أعد أدخال كلمة المرور",
+      "submit": "إنشاء حساب",
+      "submitting": "جاري إنشاء الحساب...",
+      "google_btn": "المتابعة باستخدام جوجل",
+      "token_attached": "(تم إرفاق الرمز)"
+    },
+    "validation": {
+      "name_required": "الاسم بالكامل مطلوب",
+      "email_required": "البريد الإلكتروني مطلوب",
+      "email_invalid": "البريد الإلكتروني غير صحيح",
+      "phone_required": "رقم الهاتف مطلوب",
+      "whatsapp_required": "رقم الواتساب مطلوب",
+      "password_required": "كلمة المرور مطلوبة",
+      "password_min": "كلمة المرور يجب أن لا تقل عن 6 أحرف",
+      "confirm_password_required": "تأكيد كلمة المرور مطلوب",
+      "confirm_password_match": "كلمات المرور غير متطابقة"
+    }
   }
 }

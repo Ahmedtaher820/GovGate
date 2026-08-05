@@ -66,10 +66,11 @@ export default defineNuxtConfig({
     defaultLocale: "en",
   },
 
-  // 2. Runtime Configuration for Public Logo & Site Info
   runtimeConfig: {
     public: {
-      apiBase: "https://api.example.com",
+      apiBase: import.meta.env.VITE_API_BASE_URL || "https://govgates.com/api",
+      apiBaseUrl: import.meta.env.VITE_API_BASE_URL || "https://govgates.com/api",
+      VITE_API_BASE_URL_AUTH: import.meta.env.VITE_API_BASE_URL_AUTH || "https://govgates.com/api/v1",
       siteName: "GovGate",
       siteLogo: "/auth-logo.png",
     },

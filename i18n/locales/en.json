@@ -1,9 +1,50 @@
 {
   "global": {
-    "servicesBtn": "Govgate Services"
+    "servicesBtn": "Services"
   },
-  "services": {
-    "header": "Explore Our Services",
-    "description": "Every tool you need to scale your Saudi recruitment office."
+  "auth": {
+    "login": {
+      "title": "Login",
+      "subtitle": "Login to access your travelwise account",
+      "email": "Email",
+      "email_placeholder": "enter your email",
+      "password": "Password",
+      "password_placeholder": "••••••••••••••••",
+      "submit": "Login",
+      "submitting": "Logging in...",
+      "dont_have_account": "Don't have an account?",
+      "signup": "Sign up",
+      "or_login_with": "Or login with"
+    },
+    "signup": {
+      "title": "Create your account with us below",
+      "already_have_account": "Already have an account?",
+      "login": "Login",
+      "full_name": "Full Name",
+      "full_name_placeholder": "Enter your full name",
+      "email": "Email Address",
+      "email_placeholder": "Enter your email address",
+      "phone": "Phone Number",
+      "whatsapp": "WhatsApp Number",
+      "password": "Password",
+      "password_placeholder": "Create your password",
+      "confirm_password": "Confirm Password",
+      "confirm_password_placeholder": "Confirm your password",
+      "submit": "Create Account",
+      "submitting": "Creating Account...",
+      "google_btn": "Continue with Google",
+      "token_attached": "(Token Attached)"
+    },
+    "validation": {
+      "name_required": "Full name is required",
+      "email_required": "Email is required",
+      "email_invalid": "Invalid email address",
+      "phone_required": "Phone number is required",
+      "whatsapp_required": "WhatsApp number is required",
+      "password_required": "Password is required",
+      "password_min": "Password must be at least 6 characters",
+      "confirm_password_required": "Confirm password is required",
+      "confirm_password_match": "Passwords do not match"
+    }
   }
 }

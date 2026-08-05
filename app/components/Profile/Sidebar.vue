@@ -19,26 +19,6 @@ import {
 //#endregion
 
 /***************************************
- **** Section Imports Components *******
- ***************************************/
-//#region Imports Components
-//#endregion
-
-/***************************************
- **** Section General Imports  *********
- ***************************************/
-//#region General Imports
-import { computed } from "vue";
-import { useRoute } from "vue-router";
-//#endregion
-
-/***************************************
- **** Section Props Declaration  ******
- ***************************************/
-//#region Props
-//#endregion
-
-/***************************************
  **** Section Emits Declaration ********
  ***************************************/
 //#region Emits
@@ -58,6 +38,7 @@ interface NavItem {
   name: string;
   icon: any;
   path?: string;
+  disabledPath?: boolean;
   isLegalHeader?: boolean;
   isLogout?: boolean;
 }
@@ -70,35 +51,11 @@ const routeItems: NavItem[] = [
   { name: "My Clients", icon: Users, path: "/profile/my-clients" },
   { name: "Favorites", icon: Heart, path: "/profile/favorites" },
   { name: "LEGAL", icon: null, isLegalHeader: true },
-  { name: "Terms & Conditions", icon: FileText, path: "/terms" },
-  { name: "Privacy Policy", icon: ShieldCheck, path: "/privacy" },
-  { name: "Refund Policy", icon: RotateCcw, path: "/refund-policy" },
+  { name: "Terms & Conditions", icon: FileText, path: "/profile/terms-and-condition" },
+  { name: "Privacy Policy", icon: ShieldCheck, path: "/profile/privacy" },
+  { name: "Refund Policy", icon: RotateCcw, path: "/profile/refund-policy" },
   { name: "Logout", icon: LogOut, isLogout: true },
 ];
-//#endregion
-
-/***************************************
- **** Section Meta Declaration  ******
- ***************************************/
-//#region Meta
-//#endregion
-
-/***************************************
- **** Section Computed Variables  ******
- ***************************************/
-//#region Computed
-//#endregion
-
-/***************************************
- **** Section Watchers *****************
- ***************************************/
-//#region Watchers
-//#endregion
-
-/***************************************
- **** Section Lifecycle Hooks  *********
- ***************************************/
-//#region Lifecycle Hooks
 //#endregion
 
 /***************************************
@@ -128,8 +85,9 @@ async function handleItemClick(item: NavItem) {
 </script>
 
 <template>
+  <!-- Changed min-h-screen to h-full -->
   <div
-    class="p-3 bg-white rounded-3xl flex flex-col gap-1.5 shadow-sm border border-gray-100/80"
+    class="p-3 bg-white h-full rounded-3xl flex flex-col gap-1.5 shadow-sm border border-gray-100/80"
   >
     <template v-for="item in routeItems" :key="item.name">
       <!-- Section Header (LEGAL) -->
