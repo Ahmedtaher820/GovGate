@@ -49,6 +49,11 @@
       "confirm_password_match": "كلمات المرور غير متطابقة"
     }
   },
+  "header": {
+    "searchPlaceholder": "بحث...",
+    "location": "دبي",
+    "greeting": "مرحباً، {name}"
+  },
   "sidebar": {
     "profile": "الملف الشخصي",
     "wallet": "المحفظة",

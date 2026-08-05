@@ -47,6 +47,11 @@
       "confirm_password_match": "Passwords do not match"
     }
   },
+  "header": {
+    "searchPlaceholder": "Search...",
+    "location": "Dubai",
+    "greeting": "Hi, {name}"
+  },
   "sidebar": {
     "profile": "Profile",
     "wallet": "Wallet",
