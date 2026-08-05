@@ -61,12 +61,12 @@ function scrollTo(index: number) {
 </script>
 
 <template>
-  <div class="min-h-screen px-4 lg:px-28 w-full flex items-center justify-center">
+  <div class="min-h-screen px-4 md:px-28 w-full flex items-center justify-center">
     <!-- Added items-center here to align left & right components vertically -->
-    <div class="w-full rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+    <div class="w-full rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
       
       <!-- Left Side Carousel -->
-      <div class="hidden lg:flex relative rounded-2xl flex-col items-center justify-between max-h-[700px] my-auto">
+      <div class="hidden md:flex relative rounded-2xl flex-col items-center justify-between max-h-[700px] my-auto">
         <Carousel
           @set-api="(val) => (carouselApi = val)"
           class="w-full max-h-[700px] z-10"
@@ -109,7 +109,7 @@ function scrollTo(index: number) {
       </div>
 
       <!-- Right Side Form Content Slot -->
-      <div class="flex flex-col justify-center  p-6 lg:py-6  h-full">
+      <div class="flex flex-col justify-center  p-6 md:py-6  h-full">
         <slot />
       </div>
 

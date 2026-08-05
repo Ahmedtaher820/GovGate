@@ -53,24 +53,37 @@ export default defineNuxtConfig({
     locales: [
       {
         code: "en",
-        language: "en-US",
+        iso: "en-US",
+        name: "English",
+        dir: "ltr",
         file: "en.json",
       },
       {
         code: "ar",
-        language: "ar-EG",
-        file: "ar.json",
+        iso: "ar-EG",
+        name: "العربية",
         dir: "rtl",
+        file: "ar.json",
       },
     ],
+    lazy: true,
     defaultLocale: "en",
+    strategy: "no_prefix",
+    langDir: "locales", // <-- FIXED: Matched to your project structure
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: "i18n_redirected",
+      redirectOn: "root",
+    },
   },
 
   runtimeConfig: {
     public: {
       apiBase: import.meta.env.VITE_API_BASE_URL || "https://govgates.com/api",
-      apiBaseUrl: import.meta.env.VITE_API_BASE_URL || "https://govgates.com/api",
-      VITE_API_BASE_URL_AUTH: import.meta.env.VITE_API_BASE_URL_AUTH || "https://govgates.com/api/v1",
+      apiBaseUrl:
+        import.meta.env.VITE_API_BASE_URL || "https://govgates.com/api",
+      VITE_API_BASE_URL_AUTH:
+        import.meta.env.VITE_API_BASE_URL_AUTH || "https://govgates.com/api/v1",
       siteName: "GovGate",
       siteLogo: "/auth-logo.png",
     },

@@ -2,30 +2,17 @@
 <script setup lang="ts">
 /***************************************
  **** Section Imports Icons ************
- ***************************************/
+ **************************************/
 //#region Imports Icons
-import { Pencil, Calendar as CalendarIcon } from "lucide-vue-next";
+import { Pencil, Loader2, Camera } from "lucide-vue-next";
 //#endregion
 
 /***************************************
  **** Section Imports Components *******
- ***************************************/
+ **************************************/
 //#region Imports Components
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
-import { Calendar } from "~/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "~/components/ui/popover";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/select";
 import {
   FormControl,
   FormField,
@@ -33,113 +20,98 @@ import {
   FormLabel,
   FormMessage,
 } from "~/components/ui/form";
+import { VueTelInput } from "vue-tel-input";
+import "vue-tel-input/vue-tel-input.css";
 //#endregion
 
 /***************************************
- **** Section General Imports  *********
- ***************************************/
+ **** Section General Imports **********
+ **************************************/
 //#region General Imports
-import { ref, nextTick } from "vue";
-import { useForm } from "vee-validate";
+import { ref, computed, nextTick } from "vue";
+import { useForm, useField } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import * as z from "zod";
-import { DateFormatter, getLocalTimeZone, parseDate } from "@internationalized/date";
-import { cn } from "~/lib/utils";
+import api from "@/composables/useApi";
 //#endregion
 
 /***************************************
- **** Section Props Declaration  ******
- ***************************************/
-//#region Props
-//#endregion
+ **** Section i18n & Emits *************
+ **************************************/
+//#region i18n & Emits
+const { t } = useI18n();
 
-/***************************************
- **** Section Emits Declaration ********
- ***************************************/
-//#region Emits
 const emit = defineEmits<{
-  (e: "update-profile", values: Record<string, any>): void;
+  (e: "update-success", responseData: any): void;
 }>();
 //#endregion
 
 /***************************************
- **** Section Variables Declaration ****
- ***************************************/
-//#region Variables
-const df = new DateFormatter("en-US", {
-  dateStyle: "medium",
-});
+ **** Section Variables & Validation ***
+ **************************************/
+//#region Variables & Validation
+const isLoading = ref(false);
+const errorMessage = ref("");
+const successMessage = ref("");
+const imagePreview = ref<string | null>(null);
 
-// Map tracking disabled state for each editable field
+// Editable field toggle states
 const disabledFields = ref<Record<string, boolean>>({
+  name: true,
   email: true,
-  phoneNumber: true,
-  firstName: true,
-  lastName: true,
+  phone: true,
+  whatsapp: true,
 });
 
-// Refs object to store references to input DOM elements
 const inputRefs = ref<Record<string, HTMLInputElement | null>>({});
 
-const profileSchema = toTypedSchema(
-  z.object({
-    email: z.string().min(1, "Email is required").email("Invalid email address"),
-    phoneNumber: z.string().min(8, "Phone number is required"),
-    firstName: z.string().min(2, "First name must be at least 2 characters"),
-    lastName: z.string().min(2, "Last name must be at least 2 characters"),
-    nationality: z.string().min(1, "Please select a nationality"),
-    birthday: z.string().min(1, "Birthday is required"),
-    nationalId: z.string().optional(),
-  })
+// Dynamic validation schema using translations
+const profileSchema = computed(() =>
+  toTypedSchema(
+    z.object({
+      name: z.string().min(2, t("profilePage.validation.nameMin")),
+      email: z
+        .string()
+        .min(1, t("profilePage.validation.emailRequired"))
+        .email(t("profilePage.validation.emailInvalid")),
+      phone: z.string().min(6, t("profilePage.validation.phoneRequired")),
+      whatsapp: z.string().min(6, t("profilePage.validation.whatsappRequired")),
+      image: z.any().optional(),
+    })
+  )
 );
 
-const form = useForm({
+const { handleSubmit, setFieldValue } = useForm({
   validationSchema: profileSchema,
   initialValues: {
-    email: "Ahmed12@gmail.com",
-    phoneNumber: "+966 45421 124",
-    firstName: "Ahmed",
-    lastName: "Hassan",
-    nationality: "",
-    birthday: "",
-    nationalId: "**********",
+    name: "hamdy",
+    email: "ha@yahoo.com",
+    phone: "01095954068",
+    whatsapp: "5145151",
+    image: null,
   },
 });
+
+const { value: phone } = useField<string>("phone");
+const { value: whatsapp } = useField<string>("whatsapp");
 //#endregion
 
 /***************************************
- **** Section Meta Declaration  ******
- ***************************************/
+ **** Section Meta Declaration *********
+ **************************************/
 //#region Meta
 definePageMeta({
   layout: "profile",
 });
+
 useHead({
-  title: "profile",
+  title: computed(() => t("profilePage.title")),
 });
 //#endregion
 
 /***************************************
- **** Section Computed Variables  ******
- ***************************************/
-//#region Computed
-//#endregion
-
-/***************************************
- **** Section Watchers *****************
- ***************************************/
-//#region Watchers
-//#endregion
-
-/***************************************
- **** Section Lifecycle Hooks  *********
- ***************************************/
-//#region Lifecycle Hooks
-//#endregion
-
-/***************************************
  **** Section Functions Declaration ****
- ***************************************/
+ **************************************/
 //#region Functions
 function setInputRef(el: any, fieldName: string) {
   if (el) {
@@ -156,45 +128,154 @@ async function toggleField(fieldName: string) {
   }
 }
 
-function getInitialCalendarValue(val: string) {
-  if (!val) return undefined;
-  try {
-    return parseDate(val);
-  } catch {
-    return undefined;
+function handleImageChange(event: Event) {
+  const target = event.target as HTMLInputElement;
+  if (target.files && target.files[0]) {
+    const file = target.files[0];
+    setFieldValue("image", file);
+    imagePreview.value = URL.createObjectURL(file);
   }
 }
 
-function formatDateString(val: string) {
-  const parsed = getInitialCalendarValue(val);
-  return parsed ? df.format(parsed.toDate(getLocalTimeZone())) : "DD / MM / YYYY";
-}
+const onSubmit = handleSubmit(async (values) => {
+  try {
+    isLoading.value = true;
+    errorMessage.value = "";
+    successMessage.value = "";
 
-const onSubmit = form.handleSubmit(function (values) {
-  emit("update-profile", values);
+    const formData = new FormData();
+    formData.append("name", values.name);
+    formData.append("email", values.email);
+    formData.append("phone", values.phone ? values.phone.replace(/\s+/g, "") : "");
+    formData.append("whatsapp", values.whatsapp ? values.whatsapp.replace(/\s+/g, "") : "");
+
+    if (values.image instanceof File) {
+      formData.append("image", values.image);
+    }
+
+    const response = await api.post(
+      "https://governmentportal.ghinaanalshshama.com/api/edit_profile",
+      formData,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      }
+    );
+
+    successMessage.value = t("profilePage.messages.success");
+    emit("update-success", response.data);
+  } catch (error: any) {
+    errorMessage.value =
+      error.response?.data?.message || t("profilePage.messages.error");
+  } finally {
+    isLoading.value = false;
+  }
 });
 //#endregion
 </script>
 
 <template>
-  <form @submit="onSubmit" class="space-y-6">
+  <form @submit.prevent="onSubmit" class="space-y-6">
     <!-- Header Title & Subtitle -->
     <div>
-      <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Profile</h1>
+      <h1 class="text-2xl font-bold text-gray-900 tracking-tight">
+        {{ $t("profilePage.title") }}
+      </h1>
       <p class="text-xs text-gray-500 mt-1">
-        Manage your saved addresses for fast and easy checkout across our marketplaces
+        {{ $t("profilePage.subtitle") }}
       </p>
     </div>
 
-    <!-- Contact Information Section -->
+    <!-- Alert Messages -->
+    <div
+      v-if="errorMessage"
+      class="p-4 text-sm text-red-600 bg-red-50 rounded-2xl border border-red-200"
+    >
+      {{ errorMessage }}
+    </div>
+
+    <div
+      v-if="successMessage"
+      class="p-4 text-sm text-green-600 bg-green-50 rounded-2xl border border-green-200"
+    >
+      {{ successMessage }}
+    </div>
+
+    <!-- Profile Image Upload Section -->
+    <div class="bg-white p-7 rounded-3xl border border-gray-100 shadow-xs flex items-center gap-6">
+      <div class="relative w-24 h-24 rounded-full overflow-hidden bg-purple-50 border-2 border-purple-200 flex items-center justify-center shrink-0">
+        <img
+          v-if="imagePreview"
+          :src="imagePreview"
+          alt="Profile Preview"
+          class="w-full h-full object-cover"
+        />
+        <Camera v-else class="w-8 h-8 text-purple-400" />
+      </div>
+
+      <div>
+        <label
+          for="image-upload"
+          class="cursor-pointer inline-flex items-center justify-center px-4 py-2 bg-purple-50 text-purple-700 hover:bg-purple-100 text-xs font-semibold rounded-xl border border-purple-200 transition-colors"
+        >
+          {{ $t("profilePage.changePicture") }}
+        </label>
+        <input
+          id="image-upload"
+          type="file"
+          accept="image/*"
+          class="hidden"
+          @change="handleImageChange"
+        />
+        <p class="text-xs text-gray-400 mt-2">{{ $t("profilePage.imageHint") }}</p>
+      </div>
+    </div>
+
+    <!-- Information Section -->
     <div class="bg-white p-7 rounded-3xl border border-gray-100 shadow-xs space-y-5">
-      <h2 class="text-lg font-bold text-gray-900">Contact Information</h2>
+      <h2 class="text-lg font-bold text-gray-900">
+        {{ $t("profilePage.sectionTitle") }}
+      </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Name Field -->
+        <FormField v-slot="{ componentField }" name="name">
+          <FormItem class="space-y-1.5">
+            <FormLabel class="text-xs font-semibold text-gray-700">
+              {{ $t("profilePage.fields.name") }}
+            </FormLabel>
+            <FormControl>
+              <div class="relative">
+                <Input
+                  v-bind="componentField"
+                  :ref="(el) => setInputRef(el, 'name')"
+                  type="text"
+                  :disabled="disabledFields.name"
+                  :class="[
+                    'h-12 border-gray-200 text-gray-800 rounded-2xl px-4 text-sm font-medium ltr:pr-10 rtl:pl-10 focus-visible:ring-purple-500/20',
+                    disabledFields.name ? 'bg-gray-50 opacity-70 cursor-not-allowed' : 'bg-white'
+                  ]"
+                />
+                <button
+                  type="button"
+                  @click="toggleField('name')"
+                  class="absolute ltr:right-3.5 rtl:left-3.5 top-1/2 -translate-y-1/2 text-gray-700 hover:text-purple-700 transition-colors"
+                >
+                  <Pencil :size="18" />
+                </button>
+              </div>
+            </FormControl>
+            <FormMessage class="text-xs text-red-500" />
+          </FormItem>
+        </FormField>
+
         <!-- Email Field -->
         <FormField v-slot="{ componentField }" name="email">
           <FormItem class="space-y-1.5">
-            <FormLabel class="text-xs font-semibold text-gray-700">Email</FormLabel>
+            <FormLabel class="text-xs font-semibold text-gray-700">
+              {{ $t("profilePage.fields.email") }}
+            </FormLabel>
             <FormControl>
               <div class="relative">
                 <Input
@@ -203,14 +284,14 @@ const onSubmit = form.handleSubmit(function (values) {
                   type="email"
                   :disabled="disabledFields.email"
                   :class="[
-                    'h-12 border-purple-200 text-purple-900 rounded-2xl px-4 text-sm font-medium pr-10 focus-visible:ring-purple-500/20',
+                    'h-12 border-purple-200 text-purple-900 rounded-2xl px-4 text-sm font-medium ltr:pr-10 rtl:pl-10 focus-visible:ring-purple-500/20',
                     disabledFields.email ? 'bg-purple-50/40 opacity-70 cursor-not-allowed' : 'bg-purple-50/80'
                   ]"
                 />
                 <button
                   type="button"
                   @click="toggleField('email')"
-                  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-700 hover:text-purple-700 transition-colors"
+                  class="absolute ltr:right-3.5 rtl:left-3.5 top-1/2 -translate-y-1/2 text-gray-700 hover:text-purple-700 transition-colors"
                 >
                   <Pencil :size="18" />
                 </button>
@@ -220,26 +301,24 @@ const onSubmit = form.handleSubmit(function (values) {
           </FormItem>
         </FormField>
 
-        <!-- Phone Number Field -->
-        <FormField v-slot="{ componentField }" name="phoneNumber">
+        <!-- Phone Field with vue-tel-input -->
+        <FormField name="phone">
           <FormItem class="space-y-1.5">
-            <FormLabel class="text-xs font-semibold text-gray-700">Phone number</FormLabel>
+            <FormLabel class="text-xs font-semibold text-gray-700">
+              {{ $t("profilePage.fields.phone") }}
+            </FormLabel>
             <FormControl>
               <div class="relative">
-                <Input
-                  v-bind="componentField"
-                  :ref="(el) => setInputRef(el, 'phoneNumber')"
-                  type="text"
-                  :disabled="disabledFields.phoneNumber"
-                  :class="[
-                    'h-12 border-gray-200 text-gray-800 rounded-2xl px-4 text-sm font-medium pr-10 focus-visible:ring-purple-500/20',
-                    disabledFields.phoneNumber ? 'bg-gray-50 opacity-70 cursor-not-allowed' : 'bg-white'
-                  ]"
-                />
+                <vue-tel-input
+                  v-model="phone"
+                  mode="international"
+                  :disabled="disabledFields.phone"
+                  class="custom-tel-input h-12 rounded-2xl border-gray-200"
+                ></vue-tel-input>
                 <button
                   type="button"
-                  @click="toggleField('phoneNumber')"
-                  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-700 hover:text-purple-700 transition-colors"
+                  @click="toggleField('phone')"
+                  class="absolute ltr:right-3.5 rtl:left-3.5 top-1/2 -translate-y-1/2 text-gray-700 hover:text-purple-700 transition-colors z-10"
                 >
                   <Pencil :size="18" />
                 </button>
@@ -248,139 +327,31 @@ const onSubmit = form.handleSubmit(function (values) {
             <FormMessage class="text-xs text-red-500" />
           </FormItem>
         </FormField>
-      </div>
-    </div>
 
-    <!-- Personal Information Section -->
-    <div class="bg-white p-7 rounded-3xl border border-gray-100 shadow-xs space-y-5">
-      <h2 class="text-lg font-bold text-gray-900">Personal Information</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- First Name -->
-        <FormField v-slot="{ componentField }" name="firstName">
+        <!-- WhatsApp Field with vue-tel-input -->
+        <FormField name="whatsapp">
           <FormItem class="space-y-1.5">
-            <FormLabel class="text-xs font-semibold text-gray-700">First Name</FormLabel>
+            <FormLabel class="text-xs font-semibold text-gray-700">
+              {{ $t("profilePage.fields.whatsapp") }}
+            </FormLabel>
             <FormControl>
               <div class="relative">
-                <Input
-                  v-bind="componentField"
-                  :ref="(el) => setInputRef(el, 'firstName')"
-                  type="text"
-                  :disabled="disabledFields.firstName"
-                  :class="[
-                    'h-12 border-gray-200 text-gray-800 rounded-2xl px-4 text-sm font-medium pr-10 focus-visible:ring-purple-500/20',
-                    disabledFields.firstName ? 'bg-gray-50 opacity-70 cursor-not-allowed' : 'bg-white'
-                  ]"
-                />
+                <vue-tel-input
+                  v-model="whatsapp"
+                  mode="international"
+                  :disabled="disabledFields.whatsapp"
+                  class="custom-tel-input h-12 rounded-2xl border-gray-200"
+                ></vue-tel-input>
                 <button
                   type="button"
-                  @click="toggleField('firstName')"
-                  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-700 hover:text-purple-700 transition-colors"
+                  @click="toggleField('whatsapp')"
+                  class="absolute ltr:right-3.5 rtl:left-3.5 top-1/2 -translate-y-1/2 text-gray-700 hover:text-purple-700 transition-colors z-10"
                 >
                   <Pencil :size="18" />
                 </button>
               </div>
             </FormControl>
             <FormMessage class="text-xs text-red-500" />
-          </FormItem>
-        </FormField>
-
-        <!-- Last Name -->
-        <FormField v-slot="{ componentField }" name="lastName">
-          <FormItem class="space-y-1.5">
-            <FormLabel class="text-xs font-semibold text-gray-700">Last Name</FormLabel>
-            <FormControl>
-              <div class="relative">
-                <Input
-                  v-bind="componentField"
-                  :ref="(el) => setInputRef(el, 'lastName')"
-                  type="text"
-                  :disabled="disabledFields.lastName"
-                  :class="[
-                    'h-12 border-gray-200 text-gray-800 rounded-2xl px-4 text-sm font-medium pr-10 focus-visible:ring-purple-500/20',
-                    disabledFields.lastName ? 'bg-gray-50 opacity-70 cursor-not-allowed' : 'bg-white'
-                  ]"
-                />
-                <button
-                  type="button"
-                  @click="toggleField('lastName')"
-                  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-700 hover:text-purple-700 transition-colors"
-                >
-                  <Pencil :size="18" />
-                </button>
-              </div>
-            </FormControl>
-            <FormMessage class="text-xs text-red-500" />
-          </FormItem>
-        </FormField>
-
-        <!-- Nationality Select Field -->
-        <FormField v-slot="{ field }" name="nationality">
-          <FormItem class="space-y-1.5">
-            <FormLabel class="text-xs font-semibold text-gray-700">Nationality</FormLabel>
-            <Select v-bind="field">
-              <FormControl>
-                <SelectTrigger class="h-12 bg-white border-gray-200 text-purple-700 rounded-2xl px-4 text-sm font-medium">
-                  <SelectValue placeholder="Select Nationality" />
-                </SelectTrigger>
-              </FormControl>
-              <SelectContent class="bg-white">
-                <SelectItem value="Saudi">Saudi Arabia</SelectItem>
-                <SelectItem value="Emirati">United Arab Emirates</SelectItem>
-                <SelectItem value="Egyptian">Egyptian</SelectItem>
-              </SelectContent>
-            </Select>
-            <FormMessage class="text-xs text-red-500" />
-          </FormItem>
-        </FormField>
-
-        <!-- Birthday Date Picker -->
-        <FormField v-slot="{ value, handleChange }" name="birthday">
-          <FormItem class="space-y-1.5 flex flex-col">
-            <FormLabel class="text-xs font-semibold text-gray-700">Birthday</FormLabel>
-            <Popover>
-              <PopoverTrigger as-child>
-                <FormControl>
-                  <Button
-                    variant="outline"
-                    :class="
-                      cn(
-                        'h-12 w-full justify-between bg-white border-gray-200 rounded-2xl px-4 text-sm font-medium text-left focus-visible:ring-purple-500/20',
-                        !value && 'text-gray-400'
-                      )
-                    "
-                  >
-                    <span>
-                      {{ formatDateString(value) }}
-                    </span>
-                    <CalendarIcon :size="18" class="text-gray-700 opacity-80" />
-                  </Button>
-                </FormControl>
-              </PopoverTrigger>
-              <PopoverContent class="w-auto p-0 bg-white" align="start">
-                <Calendar
-                  :model-value="getInitialCalendarValue(value)"
-                  initial-focus
-                  @update:model-value="(v) => handleChange(v ? v.toString() : '')"
-                />
-              </PopoverContent>
-            </Popover>
-            <FormMessage class="text-xs text-red-500" />
-          </FormItem>
-        </FormField>
-
-        <!-- National ID (Read Only) -->
-        <FormField v-slot="{ componentField }" name="nationalId">
-          <FormItem class="space-y-1.5 md:col-span-2">
-            <FormLabel class="text-xs font-semibold text-gray-700">National ID</FormLabel>
-            <FormControl>
-              <Input
-                v-bind="componentField"
-                readonly
-                type="text"
-                class="h-12 bg-gray-50/80 border-gray-200 text-purple-600 rounded-2xl px-4 text-sm font-bold tracking-widest cursor-not-allowed"
-              />
-            </FormControl>
           </FormItem>
         </FormField>
       </div>
@@ -390,12 +361,27 @@ const onSubmit = form.handleSubmit(function (values) {
     <div>
       <Button
         type="submit"
-        class="bg-[#5E24A5] hover:bg-[#5E24A5]/90 text-white font-bold h-12 px-10 rounded-2xl shadow-md transition-all text-sm"
+        :disabled="isLoading"
+        class="bg-[#5E24A5] hover:bg-[#5E24A5]/90 text-white font-bold h-12 px-10 rounded-2xl shadow-md transition-all text-sm flex items-center justify-center gap-2"
       >
-        Update Profile
+        <Loader2 v-if="isLoading" class="w-4 h-4 animate-spin" />
+        {{ isLoading ? $t("profilePage.buttons.updating") : $t("profilePage.buttons.submit") }}
       </Button>
     </div>
   </form>
 </template>
 
-<style scoped></style>
+<style scoped>
+.custom-tel-input {
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+}
+.custom-tel-input:focus-within {
+  border-color: #a855f7;
+}
+.custom-tel-input[disabled] {
+  background-color: #f9fafb;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+</style>

@@ -46,5 +46,141 @@
       "confirm_password_required": "Confirm password is required",
       "confirm_password_match": "Passwords do not match"
     }
+  },
+  "sidebar": {
+    "profile": "Profile",
+    "wallet": "Wallet",
+    "orders": "Orders",
+    "myAddress": "My Address",
+    "myClients": "My Clients",
+    "favorites": "Favorites",
+    "legal": "LEGAL",
+    "termsAndCondition": "Terms & Conditions",
+    "privacyPolicy": "Privacy Policy",
+    "refundPolicy": "Refund Policy",
+    "logout": "Logout"
+  },
+  "profilePage": {
+    "title": "Profile",
+    "subtitle": "Manage your profile settings and information",
+    "changePicture": "Change Profile Picture",
+    "imageHint": "JPG, PNG or GIF (Max 2MB)",
+    "sectionTitle": "Personal & Contact Info",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp"
+    },
+    "buttons": {
+      "submit": "Update Profile",
+      "updating": "Updating..."
+    },
+    "messages": {
+      "success": "Profile updated successfully!",
+      "error": "Failed to update profile. Please try again."
+    },
+    "validation": {
+      "nameMin": "Name must be at least 2 characters",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email address",
+      "phoneRequired": "Phone number is required",
+      "whatsappRequired": "WhatsApp number is required"
+    }
+  },
+  "legalCommon": {
+    "lastUpdated": "Last updated: July 1, 2026",
+    "notice": "This document is legally binding for all users of the Tas-Heel platform."
+  },
+  "refundPolicy": {
+    "title": "Refund Policy",
+    "sections": {
+      "overview": {
+        "title": "Overview",
+        "content": "At Tas-Heel, we are committed to ensuring your satisfaction with our government services. This Refund Policy outlines the circumstances under which refunds are available and the process for requesting them."
+      },
+      "serviceFee": {
+        "title": "Service Fee Refunds",
+        "content": "Tas-Heel's service fee (separate from government fees) is fully refundable if: (a) the application was rejected due to an error made by Tas-Heel processing staff; (b) the service cannot be completed due to circumstances within Tas-Heel's control; (c) a duplicate request was submitted. Requests must be submitted within 30 days."
+      },
+      "govFee": {
+        "title": "Government Fee Refunds",
+        "content": "Government fees paid to UAE federal or local authorities are non-refundable once submitted to the relevant government entity, including fees paid to the Ministry of Interior, Dubai Economy, DIFC, and other regulatory bodies."
+      },
+      "howToRequest": {
+        "title": "How to Request a Refund",
+        "content": "Contact our support team through the platform with your request ID and reason for the refund. Our team will review within 3 business days. Approved refunds will be processed within 7–14 business days to the original payment method."
+      },
+      "nonRefundable": {
+        "title": "Non-Refundable Circumstances",
+        "content": "Refunds will not be issued if: (a) the customer provided incorrect information; (b) the customer changes their mind after the application has been submitted; (c) the application was rejected due to the customer failing eligibility requirements; (d) the customer fails to respond to documentation requests."
+      }
+    }
+  },
+  "terms": {
+    "title": "Terms & Conditions",
+    "sections": {
+      "acceptance": {
+        "title": "1. Acceptance of Terms",
+        "content": "By accessing and using the Tas-Heel government services marketplace, you agree to be bound by these Terms and Conditions, all applicable laws and regulations of the United Arab Emirates, and you are responsible for compliance with any applicable local laws. If you do not agree with any of these terms, you are prohibited from using this service."
+      },
+      "useOfServices": {
+        "title": "2. Use of Services",
+        "content": "The Tas-Heel platform provides a marketplace for government-related services in the UAE. Users may browse available services, submit documentation, and track the status of their requests. You agree to provide accurate, current, and complete information during the registration and request submission process."
+      },
+      "docSubmission": {
+        "title": "3. Document Submission",
+        "content": "By uploading documents to Tas-Heel, you confirm that you are legally authorized to submit these documents on behalf of yourself or the organization named in the request. All submitted documents are handled in accordance with our Privacy Policy and applicable UAE data protection regulations."
+      },
+      "pricing": {
+        "title": "4. Pricing and Payment",
+        "content": "All service fees are quoted in UAE Dirhams (AED) and are inclusive of applicable government fees unless stated otherwise. Prices are subject to change based on updated government fee schedules. Payment is processed securely through approved payment gateways."
+      },
+      "delivery": {
+        "title": "5. Service Delivery",
+        "content": "Estimated delivery timelines are provided as guidance only. Actual processing times may vary depending on government authority schedules, documentation completeness, and regulatory requirements. Tas-Heel is not liable for delays caused by government authorities or force majeure events."
+      },
+      "ip": {
+        "title": "6. Intellectual Property",
+        "content": "All content on the Tas-Heel platform, including but not limited to text, graphics, logos, and software, is the property of GOVGATE and is protected by applicable intellectual property laws."
+      },
+      "governingLaw": {
+        "title": "7. Governing Law",
+        "content": "These Terms and Conditions are governed by the laws of the United Arab Emirates. Any disputes arising from the use of Tas-Heel shall be subject to the exclusive jurisdiction of the courts of Dubai, UAE."
+      }
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "sections": {
+      "infoCollect": {
+        "title": "1. Information We Collect",
+        "content": "Tas-Heel collects personal information you provide when creating an account or submitting a service request: full name, Emirates ID, passport information, contact details, address, and uploaded identity documents. We also collect usage data such as pages visited, time spent, and device information."
+      },
+      "infoUse": {
+        "title": "2. How We Use Your Information",
+        "content": "We use your personal information exclusively to process your government service requests, communicate about request status, improve our platform, comply with UAE legal requirements, and prevent fraud. We do not sell your personal information to third parties."
+      },
+      "docSecurity": {
+        "title": "3. Document Security",
+        "content": "All documents uploaded to Tas-Heel are encrypted using 256-bit AES encryption in transit and at rest. Documents are stored on secure servers within the UAE in compliance with data residency requirements. Access is strictly limited to authorized staff and government officials."
+      },
+      "dataRetention": {
+        "title": "4. Data Retention",
+        "content": "We retain your personal information and documents for 5 years from the date of your last transaction, per UAE regulatory requirements. After this period, your data is securely deleted. You may request deletion at any time, subject to legal retention obligations."
+      },
+      "rights": {
+        "title": "5. Your Rights",
+        "content": "Under UAE data protection regulations, you have the right to access your data, request correction of inaccurate data, request deletion, withdraw consent for processing, and file a complaint with the relevant UAE data protection authority."
+      },
+      "cookies": {
+        "title": "6. Cookies",
+        "content": "Tas-Heel uses essential cookies to maintain your session and preferences. We also use analytics cookies to understand platform usage in aggregate. You may disable non-essential cookies through your browser settings."
+      },
+      "contact": {
+        "title": "7. Contact Us",
+        "content": "If you have questions about this Privacy Policy, contact our Data Protection Officer at privacy{'@'}govgate.ae or write to GOVGATE FZ-LLC, Dubai Internet City, Dubai, UAE."
+      }
+    }
   }
 }
